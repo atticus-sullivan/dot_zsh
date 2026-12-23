@@ -14,7 +14,10 @@ chmod 600 "${SSH_ENV}"
 # /usr/bin/ssh-add
 
 
-if [[ "$(tty)" == "/dev/tty1" ]]
-then
-	startx /home/lukas/.xinitrc bspwm
+# if [[ "$(tty)" == "/dev/tty1" ]]
+# then
+# 	startx /home/lukas/.xinitrc bspwm
+# fi
+if [ -z "$WAYLAND_DISPLAY" ] && [ $(tty) = "/dev/tty1" ]; then
+	exec river -c rhine > ~/.river.log 2>&1
 fi
